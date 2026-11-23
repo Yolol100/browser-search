@@ -122,3 +122,16 @@ test('fails closed when a source packet is modified after creation', () => {
   const p={...packet(),artifact:'changed'};
   assert.throws(()=>validateReviewReceipt(p,receipt(packet()),capability()),{code:'INVALID_PACKET'});
 });
+
+test('blocks extension auth tokens and provider API keys', () => {
+  for (const artifact of [
+    'PLAYWRIGHT_MCP_EXTENSION_TOKEN=fictional-value',
+    'OPENAI_API_KEY=fictional-value',
+    'GEMINI_API_KEY=fictional-value'
+  ]) {
+    assert.throws(() => buildReviewPacket({
+      taskId: 'synthetic-key-001', round: 1,
+      classification: 'synthetic', artifact
+    }), { code: 'PRIVATE_DATA_BLOCKED' });
+  }
+});
