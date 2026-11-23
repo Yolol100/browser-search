@@ -82,6 +82,28 @@ controlling agent may decide and execute corrections, with normal approvals.
 10. Only after both live tests PASS may the Skill and Drive record an active
     production-capable handoff. No unrequested browser permissions or deploys.
 
+## Official Playwright existing-profile connection
+
+The supported route is Playwright MCP **extension mode**, not copying a Chrome
+profile or logging in programmatically. The official documentation uses
+`@playwright/mcp --extension` for the browser extension. If the extension
+exists in multiple profiles, read `chrome://version` in the intended Chrome
+window and use its actual `Profile Path` directory name with
+`--profile-dir-name=<actual-name>`. Do **not** guess `Default` or `Profile 1`.
+
+The standalone server uses `--port 8931` and normally serves
+`http://localhost:8931/mcp`. First inspect the local
+`mcp-probe.cjs`/README and check for an existing server; do not start a
+duplicate. Keep the port bound to loopback, not `0.0.0.0`.
+
+Playwright's extension supports manual connection approval. Do not enable
+token-based automatic approval for this project: the user should authorize
+only the intended tabs and must never paste extension tokens into chat or
+GitHub. A successful port probe is **not** a successful tab grant.
+
+Sources: https://playwright.dev/mcp/configuration/browser-extension and
+https://github.com/microsoft/playwright/blob/main/packages/extension/README.md .
+
 ## Work and Codex
 
 - ChatGPT Chat: route and summarize; an ordinary Browser connector may **read**
