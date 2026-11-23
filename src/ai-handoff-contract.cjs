@@ -6,7 +6,7 @@ const MAX_ROUNDS = 2;
 const MAX_ARTIFACT_LENGTH = 8000;
 const MAX_REVIEW_LENGTH = 8000;
 const MAX_ISSUES = 12;
-const SECRET_RE = /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\b(?:sk-proj-|sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|AIza[A-Za-z0-9_-]{20,}|Bearer\s+\S+|cookie\s*:|set-cookie\s*:|password\s*[=:]\s*\S+)/i;
+const SECRET_RE = /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\b(?:sk-proj-|sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|AIza[A-Za-z0-9_-]{20,}|Bearer\s+\S+|cookie\s*:|set-cookie\s*:|(?:PLAYWRIGHT_MCP_EXTENSION_TOKEN|OPENAI_API_KEY|GEMINI_API_KEY)\s*[=:]\s*\S+|password\s*[=:]\s*\S+)/i;
 const EXCLUDED = new Set(['leads', 'vacatures', 'google-ads', 'project-leads', 'project-google-ads', 'vacature-search', 'leadscanner', 'vacature-engine', 'google-ads-operator']);
 
 function fail(code, message) {
