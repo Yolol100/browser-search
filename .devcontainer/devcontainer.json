@@ -10,7 +10,7 @@
       "onAutoForward": "notify"
     }
   },
-  "postCreateCommand": "cd cloud-browser && npm install --no-audit --no-fund && npx playwright install --with-deps chromium",
+  "postCreateCommand": "cd cloud-browser && npm ci --ignore-scripts --no-audit --no-fund && npx playwright install --with-deps chromium",
   "postStartCommand": "bash .devcontainer/start-cloud-browser.sh",
   "postAttachCommand": "bash .devcontainer/start-cloud-browser.sh",
   "customizations": {

@@ -15,7 +15,7 @@ PORT="8765"
 HEALTH_URL="http://$HOST:$PORT/health"
 
 if [[ ! -f "$PROJECT/node_modules/playwright/package.json" ]]; then
-  printf 'Browser dependencies missing. Run cd cloud-browser && npm install.\n' >&2
+  printf 'Browser dependencies missing. Run cd cloud-browser && npm ci --ignore-scripts.\n' >&2
   exit 1
 fi
 
