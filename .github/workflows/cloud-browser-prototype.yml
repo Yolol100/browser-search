@@ -26,7 +26,7 @@ jobs:
           package-manager-cache: false
       - name: Install isolated prototype dependencies
         working-directory: cloud-browser
-        run: npm install --ignore-scripts --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Verify prototype offline
         working-directory: cloud-browser
         run: npm run verify
