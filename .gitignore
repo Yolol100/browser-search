@@ -8,3 +8,18 @@ playwright/.auth/
 *.har
 *.log
 .DS_Store
+
+# Additional local-only credential, dependency and log protections
+.env.*
+.envrc
+vendor/
+logs/
+.secrets/
+auth.json
+composer-auth.json
+credentials.local.json
+!.env.example
+!.env.sample
+!.env.template
+!.env.dist
+!.env.*.example
