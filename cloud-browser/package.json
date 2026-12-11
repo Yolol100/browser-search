@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Private Codespaces Chromium browser with an inline MCP Apps widget",
-  "engines": { "node": ">=22 <27" },
+  "engines": {
+    "node": ">=22 <27"
+  },
   "scripts": {
     "start": "node src/server.mjs",
     "test": "node --test spec/*.spec.mjs",
@@ -20,5 +22,8 @@
     "express": "5.1.0",
     "playwright": "1.65.0",
     "zod": "4.6.6"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.1"
   }
 }
