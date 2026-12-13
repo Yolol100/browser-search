@@ -14,8 +14,8 @@ This repository is **not required** for every browser research task. Use the lea
 | --- | --- | --- |
 | Public facts and documentation | ChatGPT native web search | Public text, **not** interactive browsing |
 | Read an already open, paired tab in normal Chat | Browser connector `list_tabs` + `get_tab_context` | Read-only page text; no clicks or navigation |
-| Verify local Chrome works | Desktop Commander + isolated headless Chrome on a **fixed harmless test page** | Chrome smoke-test only, not safe arbitrary-site browsing |
-| Authorized public page requiring rendered-browser inspection | Guarded Desktop Commander + Playwright inspector after readiness checks | Scoped read-only browser evidence |
+| Verify local Chrome works | NovaCloud Commander + explicitly authorized isolated local browser QA | Chrome smoke-test only, not safe arbitrary-site browsing |
+| Authorized public page requiring rendered-browser inspection | NovaCloud Commander + an explicitly authorized Playwright read action after exact capability checks | Scoped read-only browser evidence |
 | Click, fill, submit, use a logged-in session | Separately approved/tested interactive adapter | Only the exact verified interaction class |
 
 The isolated Chrome smoke for `https://example.com` succeeded on the owner's MSI on 20 November 2026, but Playwright and the self-hosted GitHub Actions runner were **not ready** on that machine. Do not treat a historical test as current readiness. No additional browser API key or cloud-browser credits are needed for native search, paired tab reading or that local smoke, assuming the connected tools/device remain available.
